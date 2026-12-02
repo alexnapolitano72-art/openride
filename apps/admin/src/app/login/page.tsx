@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { getSupabaseBrowser } from '@/lib/supabase-browser';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('admin@demo.openride');
+  const [email, setEmail] = useState('info@soluzioninformatichealex.it');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
