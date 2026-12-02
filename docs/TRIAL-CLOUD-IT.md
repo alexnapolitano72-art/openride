@@ -181,14 +181,25 @@ git push -u origin main
      `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 5. Deploy. Otterrai un indirizzo tipo `https://openride-xxxx.vercel.app`.
 
-### Opzione B - senza GitHub (Vercel CLI)
+### Opzione B - Vercel CLI (usata per questa prova)
 
-Piu' fragile con i monorepo pnpm: usala solo se non vuoi usare GitHub.
+Funziona anche con i monorepo pnpm, a patto di lanciarla **dalla radice del repo**
+(il progetto Vercel ha Root Directory = `apps/admin`, la CLI la applica da sola).
 
 ```powershell
-pnpm.cmd dlx vercel login
-pnpm.cmd dlx vercel --cwd apps/admin
+pnpm.cmd dlx vercel@latest login
+pnpm.cmd dlx vercel@latest link --yes --project openride
+pnpm.cmd dlx vercel@latest deploy --prod --yes
 ```
+
+### Deploy gia' eseguito
+
+- URL produzione: <https://openride.vercel.app>
+- Le variabili `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` sono
+  impostate sul progetto Vercel (Production).
+- Il collegamento GitHub -> Vercel non ha generato deployment automatici, quindi
+  **dopo ogni modifica** rilancia `pnpm.cmd dlx vercel@latest deploy --prod --yes`
+  dalla radice del repo.
 
 ### Dopo il deploy
 
