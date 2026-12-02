@@ -61,7 +61,7 @@ export default function LoginPage() {
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
         <p className="text-xs text-gray-500 mt-3">
-          Demo password from seed file. Change before deploying.
+          Accesso riservato al personale autorizzato.
         </p>
       </form>
     </main>
